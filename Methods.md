@@ -2,7 +2,7 @@
 * **init**(signPrefix: string, serviceURL: string, processURL?: string, signMethod?: string, reconnectTimeout?: number, maxReconnectTimeout?: number): void: Once called it will be able to connect to the Validana Server.
   * signPrefix:  Used for signing messages, to ensure the same message is never valid on two running instances of Validana. Choose something unique and use the same in the Processor and Node.
   * serviceUrl: The WEBSOCKET url it should connect to for reading. As you should only trust yourself you should use your own node here, but you can use the processor while testing. (e.g. "wss://mynode.com:8080/api/v1/")
-  * processURL: (optional) The HTTP url it should connect to for posting transactions (e.g. "https://theprocessor.com:8081/api/v1/"). If not given it will use the serviceUrl instead, though that will fail if it is connected to a node, instead of the processor.
+  * processURL: (optional) The HTTP url it should connect to for posting transactions (e.g. "https://<i></i>theprocessor.com:8081/api/v1/"). If not given it will use the serviceUrl instead, though that will fail if it is connected to a node, instead of the processor.
   * signMethod: (optional) Method used for signing messages. Currently only "hash256-ecdsa-compact" is supported, which is also the default value and what is used by the Processor and Nodes.
   * reconnectTimeout: (optional) How long it should wait before trying to reconnect after losing connection. (milliseconds)
   * maxReconnectTimeout: (optional) It will slowly increase the timeout before trying to reconnect up to this number, to prevent straining the server. (milliseconds)
