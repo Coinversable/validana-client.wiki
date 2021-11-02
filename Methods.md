@@ -5,7 +5,7 @@ Methods of Client:
   * serviceUrl: The WEBSOCKET url it should connect to for reading. As you should only trust yourself you should use your own node here, but you can use the processor while testing. (e.g. "wss://mynode.com:8080/api/v1/")
   * reconnectTimeout: (optional) How long it should wait before trying to reconnect after losing connection. (milliseconds)
   * maxReconnectTimeout: (optional) It will slowly increase the timeout before trying to reconnect up to this number, to prevent straining the server. (milliseconds)
-* isConnected(): number: Returns whether the client is currently connected. 0 means it is currently connected, 1+ means it is not connected for various reasons. Use Message[number] to get a string description of the reason.
+* connectionStatus(): number: Returns whether the client is currently connected. 0 means it is currently connected, 1+ means it is not connected for various reasons. Use Message[number] to get a string description of the reason.
 * async **processTx**(privateKey: PrivateKey, contractName: string, payload: object, validTill?: number, quickFail?: boolean): TxResponseOrPush: Checks if there is a smart contract with contractName on this blockchain, if so doing a transaction for this smart contract with the given payload and validTill, signed by privateKey. Basically combines query("contracts"), signAndSend() and getProcessedTx() while hiding implementation details.
   * privateKey: the private key of the one using the contract.
   * contractName: The name of the contract you want to do a transaction for.
